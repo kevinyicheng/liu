@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>掌握「法條行銷」與稅務邏輯</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Helvetica Neue", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: #f5f4ef;
+    color: #1a1a18;
+    line-height: 1.7;
+  }
+  .page {
+    max-width: 760px;
+    margin: 2.5rem auto;
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 0.5px solid #e0dfd5;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 2.5rem 2.5rem 2rem;
+    border-bottom: 0.5px solid #e0dfd5;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 500;
+    color: #534AB7;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+  }
+  .hero-title {
+    font-size: 26px;
+    font-weight: 500;
+    color: #1a1a18;
+    line-height: 1.4;
+    margin-bottom: 0.75rem;
+    border-left: 3px solid #534AB7;
+    padding-left: 1rem;
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: #5f5e5a;
+    line-height: 1.7;
+    padding-left: 1rem;
+    border-left: 3px solid transparent;
+  }
+
+  /* Tags */
+  .tags {
+    padding: 1.25rem 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    border-bottom: 0.5px solid #e0dfd5;
+  }
+  .tag {
+    background: #EEEDFE;
+    color: #3C3489;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* Learn card */
+  .learn-card {
+    margin: 2rem 2.5rem;
+    background: #f5f4ef;
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+  .learn-card-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: #888780;
+    letter-spacing: 0.06em;
+    margin-bottom: 1rem;
+  }
+  .learn-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 0.85rem;
+  }
+  .learn-item:last-child { margin-bottom: 0; }
+  .learn-num {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: #534AB7;
+    color: #EEEDFE;
+    font-size: 11px;
+    font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .learn-text {
+    font-size: 14px;
+    color: #2c2c2a;
+    line-height: 1.7;
+  }
+
+  /* Sections */
+  .section {
+    padding: 2rem 2.5rem;
+    border-top: 0.5px solid #e0dfd5;
+  }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 500;
+    color: #3C3489;
+    background: #EEEDFE;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 0.75rem;
+  }
+  .section-heading {
+    font-size: 20px;
+    font-weight: 500;
+    color: #1a1a18;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+  }
+  .body-text {
+    font-size: 15px;
+    color: #2c2c2a;
+    line-height: 1.85;
+    margin-bottom: 1rem;
+  }
+
+  /* Callout grids */
+  .nums-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 1rem 0;
+  }
+  .callout {
+    border: 0.5px solid #d3d1c7;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+  }
+  .callout-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: #888780;
+    margin-bottom: 0.4rem;
+  }
+  .callout-num {
+    font-size: 32px;
+    font-weight: 500;
+    color: #D85A30;
+    line-height: 1.2;
+  }
+  .callout-desc {
+    font-size: 12px;
+    color: #888780;
+    margin-top: 3px;
+  }
+
+  /* Info / Warn boxes */
+  .info-box {
+    background: #E1F5EE;
+    border-left: 3px solid #1D9E75;
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+    font-size: 14px;
+    color: #085041;
+    line-height: 1.75;
+  }
+  .warn-box {
+    background: #FAECE7;
+    border-left: 3px solid #D85A30;
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.25rem;
+    margin: 1rem 0;
+  }
+  .warn-label {
+    font-size: 11px;
+    font-weight: 500;
+    color: #993C1D;
+    margin-bottom: 0.4rem;
+  }
+  .warn-text {
+    font-size: 14px;
+    color: #712B13;
+    line-height: 1.75;
+  }
+  .warn-text strong { color: #993C1D; }
+
+  /* Actions */
+  .action-section {
+    margin: 2rem 2.5rem 2.5rem;
+    border: 0.5px solid #d3d1c7;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .action-header {
+    background: #534AB7;
+    padding: 1.25rem 1.5rem;
+  }
+  .action-header-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: #EEEDFE;
+  }
+  .action-header-sub {
+    font-size: 12px;
+    color: #AFA9EC;
+    margin-top: 3px;
+  }
+  .action-item {
+    display: flex;
+    gap: 14px;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 0.5px solid #e0dfd5;
+  }
+  .action-item:last-child { border-bottom: none; }
+  .action-num {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: #EEEDFE;
+    color: #534AB7;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .action-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: #1a1a18;
+    margin-bottom: 5px;
+  }
+  .action-desc {
+    font-size: 13px;
+    color: #5f5e5a;
+    line-height: 1.75;
+  }
+
+  /* Closing */
+  .closing {
+    text-align: center;
+    padding: 1.5rem 2.5rem 2.5rem;
+    font-size: 14px;
+    color: #888780;
+    font-style: italic;
+    border-top: 0.5px solid #e0dfd5;
+  }
+
+  @media (max-width: 600px) {
+    .page { margin: 0; border-radius: 0; border: none; }
+    .hero, .tags, .section { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .learn-card { margin: 1.5rem 1.25rem; }
+    .action-section { margin: 1.5rem 1.25rem 2rem; }
+    .nums-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-eyebrow">保險業務員必讀</div>
+    <div class="hero-title">掌握「法條行銷」與稅務邏輯：從大數據與案例看清資產傳承的真相</div>
+    <div class="hero-sub">高資產客戶不需要保險推銷員，他們需要的是稅務領航員。</div>
+  </div>
+
+  <div class="tags">
+    <span class="tag">#分紅保單</span>
+    <span class="tag">#投資公司</span>
+    <span class="tag">#節稅盲點</span>
+    <span class="tag">#資產傳承</span>
+    <span class="tag">#法條行銷</span>
+    <span class="tag">#AI查稅</span>
+    <span class="tag">#財富管理</span>
+  </div>
+
+  <div class="learn-card">
+    <div class="learn-card-title">這篇文章你可以學到的五件事</div>
+    <div class="learn-item">
+      <div class="learn-num">1</div>
+      <div class="learn-text">分紅保單的真實兌現力：透視「區隔帳戶」機制與金控投資實力（富邦 vs. 國泰的差異）</div>
+    </div>
+    <div class="learn-item">
+      <div class="learn-num">2</div>
+      <div class="learn-text">投資公司的避稅幻覺：拆解公司持有資產面臨高達 44% 的實質稅負，遠高於個人持有</div>
+    </div>
+    <div class="learn-item">
+      <div class="learn-num">3</div>
+      <div class="learn-text">閉鎖性公司的控制術：解析大立光家族如何利用《公司法》第 356-1 條鎖住股權</div>
+    </div>
+    <div class="learn-item">
+      <div class="learn-num">4</div>
+      <div class="learn-text">KYC 的數據穿透力：利用健保投保級距與商工登記「奇零數」資本額摸清客戶底細</div>
+    </div>
+    <div class="learn-item">
+      <div class="learn-num">5</div>
+      <div class="learn-text">數位查稅無所遁形：財政部 Text GPT 查稅與台新租稅協定對境外資產的致命一擊</div>
+    </div>
+  </div>
+
+  <!-- Section 01 -->
+  <div class="section">
+    <div class="section-label">01 &nbsp;分紅保單</div>
+    <div class="section-heading">區隔帳戶與經營實力的博弈</div>
+    <div class="body-text">許多客戶質疑分紅保單建議書上的「中分紅」是否為畫大餅？根據《人身保險業辦理分紅人壽保險規則》，分紅保單必須設立獨立的「區隔帳戶」，保費收入、理賠與行政費用皆獨立運作，確保死差、利差、費差產生的紅利精確歸屬於保戶。</div>
+    <div class="body-text">分紅兌現能力不看「分配率（70% 或 80%）」，而看「投報率」與「資金池規模」。根據法說會公開數據：</div>
+    <div class="nums-grid">
+      <div class="callout">
+        <div class="callout-label">富邦人壽 — 國內股票投報率</div>
+        <div class="callout-num">28%</div>
+        <div class="callout-desc">海外股票達 20%</div>
+      </div>
+      <div class="callout">
+        <div class="callout-label">國泰人壽 — 國內股票投報率</div>
+        <div class="callout-num">19%</div>
+        <div class="callout-desc">海外股票達 9%</div>
+      </div>
+    </div>
+    <div class="info-box">
+      專家觀點：70% 的大水桶（高投報）分出的水量，遠勝過 80% 的小臉盆。新契約初期紅利 100% 來自利差，因此保險公司的選股與債券配置實力才是核心競爭力。若連續兩年未達分紅目標，保險公司須向主管機關說明改善。
+    </div>
+  </div>
+
+  <!-- Section 02 -->
+  <div class="section">
+    <div class="section-label">02 &nbsp;稅務真相</div>
+    <div class="section-heading">破除「開公司比較節稅」的迷思</div>
+    <div class="body-text">客戶常有「透過投資公司持有資產比較節稅」的錯誤執念。事實上，在現行稅制下，公司持有的稅務負擔往往重於個人。</div>
+    <div class="warn-box">
+      <div class="warn-label">公司持有海外資產的實質稅負計算</div>
+      <div class="warn-text">獲利 100 → 繳 20% 營所稅 = 剩 80 → 盈餘若分配，股東再繳 28% 分離課稅 = 再扣 22.4<br><br><strong>合計實質稅負：約 42.4%～45%</strong></div>
+    </div>
+    <div class="info-box">
+      個人持有優勢：依《所得稅法》第 2 條屬地主義，個人海外所得 750 萬以下免稅，超過部分僅課 20%。個人持有稅負不到公司的一半。
+    </div>
+    <div class="body-text">藝術品投資同樣如此。個人透過拍賣會成交，國稅局核定純益率 6%，再以 20% 分離課稅，實質稅負僅 1.2%。公司持有則須核實課稅，20% 營所稅繳好繳滿，完全喪失節稅槓桿。</div>
+  </div>
+
+  <!-- Section 03 -->
+  <div class="section">
+    <div class="section-label">03 &nbsp;股權傳承</div>
+    <div class="section-heading">「洗成本」陷阱與資產隱形化</div>
+    <div class="body-text">高資產客戶成立投資公司，真正目的往往是「資產隱形化」與「股權移轉」。當你在商工登記看到奇零數資本額（如 118,521,000），通常代表客戶已透過股票抵繳股款或資產作價將私人資產移入公司名下。</div>
+    <div class="body-text">王力宏利用資本額僅 300 萬的「西東創意」持有價值 4 億的豪宅「吾疆」即為典型案例。表面上只擁有 300 萬的公司，實際上掌控數億資產。</div>
+    <div class="warn-box">
+      <div class="warn-label">房地合一稅地雷——業務員最能展現專業的時刻</div>
+      <div class="warn-text">客戶以為把 4 億豪宅裝入 300 萬資本額的公司，再把「300 萬股權」送給孩子很節稅。但孩子繼承的是公司股權，資產成本被鎖定在低位。未來孩子若賣房，國稅局會以 300 萬為取得成本，對比 4 億售價，課徵高額的房地合一所得稅。這是嚴重的稅務自殺行為。</div>
+    </div>
+  </div>
+
+  <!-- Section 04 -->
+  <div class="section">
+    <div class="section-label">04 &nbsp;數位查稅</div>
+    <div class="section-heading">在大數據與 AI 面前，錢真的藏得住嗎？</div>
+    <div class="body-text">財政部已正式推動「財稅生成式 AI 基礎模型」（Text GPT），利用 AI 進行語意分析與大數據比對，精準鎖定異常發票與隱匿所得。這不是威脅，是已在執行的行政實務。</div>
+    <div class="body-text">許多客戶迷信將錢藏在新加坡（無遺產稅）。但根據 2024 年正式生效的「台新租稅協定」，雙方主管機關不得以「境內無此稅收」為由拒絕資訊交換，台灣國稅局可以隨時調取台灣人在新加坡的資產明細。</div>
+  </div>
+
+  <!-- Section 05 -->
+  <div class="section">
+    <div class="section-label">05 &nbsp;KYC 實戰</div>
+    <div class="section-heading">見面前就摸透客戶的經濟實力</div>
+    <div class="body-text">健保最高投保級距為 31 萬，若客戶以此投保，年收極可能突破 500 萬。觀察眷屬掛在誰名下，若全家都依附在客戶名下，代表客戶是該家庭唯一的重度納稅者。</div>
+    <div class="body-text">商工登記中若出現「閉鎖性」字樣，代表客戶已在依《公司法》第 356-1 條進行精密的股權控管，這正是切入「股權傳承保險計畫」對話的最佳時機。</div>
+  </div>
+
+  <!-- Actions -->
+  <div class="action-section">
+    <div class="action-header">
+      <div class="action-header-title">給業務員的三個提議行動</div>
+      <div class="action-header-sub">專業不是用來自我陶醉，而是要轉化為成交的動能</div>
+    </div>
+    <div class="action-item">
+      <div class="action-num">1</div>
+      <div>
+        <div class="action-title">篩選「投資公司」客戶，警示洗成本風險</div>
+        <div class="action-desc">從名單中找出三位有公司的客戶，查詢其資本額。若出現奇零數或極小資本額持有豪宅，主動聯繫並警示「房地合一稅取得成本被洗低」的風險，讓客戶感受到你比他的會計師還主動。</div>
+      </div>
+    </div>
+    <div class="action-item">
+      <div class="action-num">2</div>
+      <div>
+        <div class="action-title">手繪演練「44% 稅負 math」</div>
+        <div class="action-desc">在下次拜訪前，練習手繪示範公司 vs. 個人持有美股的稅負差異。當你在客戶面前算出 44% 與 20% 的差距，專業信賴感將瞬間建立，遠比任何銷售話術更有力。</div>
+      </div>
+    </div>
+    <div class="action-item">
+      <div class="action-num">3</div>
+      <div>
+        <div class="action-title">分享台新租稅協定新知，開啟境外資產對話</div>
+        <div class="action-desc">將新加坡資訊交換的新聞發送給有境外資產的客戶，強調「隱匿資產的黃金時代已結束」，藉此開啟境內外資產整合配置的高階對話，讓自己成為不可缺少的財稅顧問。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="closing">掌握法條邏輯，你才能在財稅洪流中，成為客戶心中唯一的導航員。</div>
+
+</div>
+
+</body>
+</html>
